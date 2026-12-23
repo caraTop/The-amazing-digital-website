@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Site incrivel</title>
+
+    <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <audio id="remoteAudio" autoplay></audio>
+    <input id="idSetter" placeholder="Put your own id">
+    <button id="setID">Set new id</button>
+    <p></p>
+    <input id="idCaller" placeholder="Put id to call">
+    <button id="callStarter">Start a call</button>
+
+    <script>
+
+
+    const peer = new Peer(localStorage.getItem("callID"));
+
+    peer.on("call", async (call) => {
+    console.log("Call recived");
+
+
+    call.on("stream", (remoteStream) => {
+        const audio = document.getElementById("remoteAudio");
+
+        audio.srcObject = remoteStream;
+        audio.play();
+    });
+
+    call.answer(stream);
+    });
+
+
+
+
+
+    setID.onclick = async () => {
+        newID = document.getElementById("idSetter").value.trim();
+        localStorage.setItem("callID", newID);
+        location.reload();
+        }
+
+    callStarter.onclick = async () => {
+        otherUserID = document.getElementById("idCaller").value.trim();
+        const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: false
+        });
+        const call = peer.call(otherUserID, stream);
+        console.log("Call sended");
+        call.on("stream", (remoteStream) => {
+        const audio = document.getElementById("remoteAudio");
+        audio.srcObject = remoteStream;
+        audio.play();
+        })};
+    
+    peer.on("open", (id) => {
+        console.log("My peer ID:", id);
+    });
+
+
+
+    </script>
+
+</body>
+</html>
