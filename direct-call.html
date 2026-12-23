@@ -21,17 +21,15 @@
     const peer = new Peer(localStorage.getItem("callID"));
 
     peer.on("call", async (call) => {
-    console.log("Call recived");
-
-
-    call.on("stream", (remoteStream) => {
-        const audio = document.getElementById("remoteAudio");
-        const stream = navigator.mediaDevices.getUserMedia({
-        audio: true,
-        video: false
-        });
-        audio.srcObject = remoteStream;
-        audio.play();
+        console.log("Call recived");
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true,
+            video: false
+            });
+        call.on("stream", (remoteStream) => {
+            const audio = document.getElementById("remoteAudio");
+            audio.srcObject = remoteStream;
+            audio.play();
     });
 
     call.answer(stream);
@@ -50,9 +48,9 @@
     callStarter.onclick = async () => {
         otherUserID = document.getElementById("idCaller").value.trim();
         const stream = await navigator.mediaDevices.getUserMedia({
-        audio: true,
-        video: false
-        });
+            audio: true,
+            video: false
+            });
         const call = peer.call(otherUserID, stream);
         console.log("Call sended");
         call.on("stream", (remoteStream) => {
