@@ -26,7 +26,10 @@
 
     call.on("stream", (remoteStream) => {
         const audio = document.getElementById("remoteAudio");
-
+        const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: false
+        });
         audio.srcObject = remoteStream;
         audio.play();
     });
