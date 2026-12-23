@@ -9,6 +9,7 @@
 </head>
 <body>
     <audio id="remoteAudio" autoplay></audio>
+    <p id="idShower"></p>
     <input id="idSetter" placeholder="Put your own id">
     <button id="setID">Set new id</button>
     <p></p>
@@ -17,8 +18,9 @@
 
     <script>
 
-
-    const peer = new Peer(localStorage.getItem("callID"));
+    idSaved = localStorage.getItem("callID")
+    document.getElementById("idShower").innerText = "Curent ID: " + idSaved;
+    const peer = new Peer(idSaved);
 
     peer.on("call", async (call) => {
         console.log("Call recived");
